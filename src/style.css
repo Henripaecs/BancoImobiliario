@@ -1,0 +1,210 @@
+/* style geral */
+body {
+    background-color: #2c3e50;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 60px; 
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+}
+
+/* papel extrato*/
+.paper-slot {
+    position: relative; 
+    width: 280px;
+    height: 130px; 
+    margin-bottom: -30px; 
+    z-index: 1; 
+    overflow: hidden;
+}
+
+.receipt {
+    background: #fff;
+    width: 90%;
+    margin: 0 auto;
+    height: 100%; 
+    box-sizing: border-box; 
+    padding: 10px 10px 40px 10px; 
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    font-size: 10px;
+    color: #333;
+    text-transform: uppercase;
+    
+    overflow-y: auto;
+    pointer-events: auto; 
+    
+    display: flex;
+    flex-direction: column-reverse;
+    border-top: 1px dashed #ccc;
+    
+    transform: translateY(100%); 
+    transition: transform 0.4s ease-out;
+}
+
+.receipt.active {
+    transform: translateY(0);
+}
+
+.log-item {
+    border-bottom: 1px dashed #ccc;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+/*corpo maquininha */
+.maquininha {
+    position: relative;
+    background: #34495e;
+    width: 320px;
+    min-height: 620px;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.5),
+        inset 0 -5px 15px rgba(0,0,0,0.2),
+        inset 0 5px 10px rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.header-maq {
+    height: 30px;
+    background: #2c3e50;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #7f8c8d;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/*tela*/
+.screen-container {
+    background: #95a5a6;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.lcd {
+    background: #dff9fb;
+    height: 120px;
+    border-radius: 5px;
+    padding: 10px;
+    border: 2px solid #bdc3c7;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.lcd-header {
+    font-size: 12px;
+    color: #2c3e50;
+    border-bottom: 1px solid #bdc3c7;
+    padding-bottom: 2px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.lcd-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+.lcd-footer {
+    font-size: 18px;
+    text-align: right;
+    font-weight: bold;
+    color: #000;
+}
+
+/*teclas*/
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+button {
+    height: 50px;
+    border-radius: 8px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    transition: all 0.1s;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+
+.btn-num { background: #34495e; box-shadow: 0 4px 0 #2c3e50; border: 1px solid #465a6e; }
+.btn-cmd { background: #7f8c8d; font-size: 12px; }
+.btn-cancel { background: #e74c3c; box-shadow: 0 4px 0 #c0392b; }
+.btn-clear { background: #f1c40f; box-shadow: 0 4px 0 #f39c12; color: #333; }
+.btn-enter { background: #2ecc71; box-shadow: 0 4px 0 #27ae60; grid-row: span 2; height: 100%; }
+
+/*exibicao de nomes e cartoes*/
+.card-labels-container {
+    background: #1a252f;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #111;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.6);
+    margin-top: auto;
+}
+
+.card-labels-title {
+    color: #7f8c8d;
+    font-size: 10px;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.card-labels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.card-item {
+    background: #2c3e50;
+    color: #ecf0f1;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border-left: 3px solid #3498db;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
