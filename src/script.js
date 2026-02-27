@@ -80,15 +80,15 @@ function setMode(mode) {
     } 
     else if (mode === 'PAGAR') {
         estadoAtual = 'INPUT_PLAYER';
-        updateScreen("PAGAR AO BANCO\nQUEM PAGA? (Nº)", "");
+        updateScreen("PAGAR AO BANCO\nQUEM PAGA? (Nº):", ""); 
     }
     else if (mode === 'RECEBER') {
         estadoAtual = 'INPUT_PLAYER';
-        updateScreen("RECEBER BANCO\nQUEM RECEBE? (Nº)", "");
+        updateScreen("RECEBER BANCO\nQUEM RECEBE? (Nº):", ""); 
     }
     else if (mode === 'TRANSF') {
         estadoAtual = 'INPUT_PLAYER_ORIGEM';
-        updateScreen("TRANSFERÊNCIA\nQUEM PAGA? (Nº)", "");
+        updateScreen("TRANSFERÊNCIA\nQUEM PAGA? (Nº):", ""); 
     }
 }
 
@@ -124,11 +124,11 @@ function confirmAction() {
             bufferInput = '';
             updateScreen(`${operacaoTipo}\nQUAL VALOR?`, "");
         }
-        else if (estadoAtual === 'INPUT_PLAYER_ORIGEM') {
+       else if (estadoAtual === 'INPUT_PLAYER_ORIGEM') {
             transacaoTemp.origem = jog;
             estadoAtual = 'INPUT_PLAYER_DESTINO';
             bufferInput = '';
-            updateScreen(`DE: ${jog.nome}\nPARA QUEM? (Nº)`, "");
+            updateScreen(`DE: ${jog.nome}\nPARA QUEM? (Nº):`, ""); 
         }
         else if (estadoAtual === 'INPUT_PLAYER_DESTINO') {
             transacaoTemp.destino = jog;
