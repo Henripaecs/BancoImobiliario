@@ -9,18 +9,22 @@ body {
     display: flex;
     flex-direction: column; 
     align-items: center;
-    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
-    padding-bottom: 30px; 
+    padding-bottom: 16px;
     font-family: 'Courier New', Courier, monospace;
-    overflow: hidden;
+    touch-action: manipulation;
 }
+[hidden] { display: none !important; }
+#jogo { width: 100%; max-width: 360px; padding: 0 8px; }
 
 /* papel extrato*/
 .paper-slot {
     position: relative; 
     width: 280px;
-    height: 130px; 
+    max-width: 90%;
+    height: 116px;
+    margin: 0 auto;
     margin-bottom: -30px; 
     z-index: 1; 
     overflow: hidden;
@@ -32,17 +36,15 @@ body {
     margin: 0 auto;
     height: 100%; 
     box-sizing: border-box; 
-    padding: 10px 10px 40px 10px; 
+    padding: 10px 12px 34px;
     box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-    font-size: 10px;
-    color: #333;
+    font-size: 13px;
+    color: #222;
     text-transform: uppercase;
     
     overflow-y: auto;
     pointer-events: auto; 
     
-    display: flex;
-    flex-direction: column-reverse;
     border-top: 1px dashed #ccc;
     
     transform: translateY(100%); 
@@ -65,10 +67,10 @@ body {
     position: relative;
     background: #34495e;
     width: 100%; 
-    max-width: 320px; 
-    min-height: 550px;
+    max-width: 344px;
+    margin: 0 auto;
     border-radius: 30px;
-    padding: 20px;
+    padding: 14px 16px 10px;
     box-shadow: 
         0 15px 35px rgba(0,0,0,0.5),
         inset 0 -5px 15px rgba(0,0,0,0.2),
@@ -103,7 +105,7 @@ body {
 
 .lcd {
     background: #dff9fb;
-    height: 105px; 
+    height: 138px;
     border-radius: 5px;
     padding: 10px;
     border: 2px solid #bdc3c7;
@@ -130,15 +132,16 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    font-size: 14px; 
+    font-size: 17px;
     font-weight: bold;
     color: #2c3e50;
-    line-height: 1.4;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
     padding: 0 5px; 
 }
 
 .lcd-footer {
-    font-size: 18px;
+    font-size: 22px;
     text-align: right;
     font-weight: bold;
     color: #000;
@@ -152,11 +155,14 @@ body {
     margin-bottom: 10px; 
 }
 
-button {
-    height: 45px; 
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f1c40f; outline-offset: 2px; }
+
+.keyboard button {
+    height: 50px;
     border-radius: 8px;
     border: none;
-    font-size: 18px;
+    font-size: 21px;
     font-weight: bold;
     cursor: pointer;
     box-shadow: 0 4px 0 rgba(0,0,0,0.2);
@@ -166,16 +172,16 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-button:active {
+.keyboard button:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 rgba(0,0,0,0.2);
 }
 
-.btn-num { background: #34495e; box-shadow: 0 4px 0 #2c3e50; border: 1px solid #465a6e; }
-.btn-cmd { background: #7f8c8d; font-size: 12px; }
-.btn-cancel { background: #e74c3c; box-shadow: 0 4px 0 #c0392b; }
-.btn-clear { background: #f1c40f; box-shadow: 0 4px 0 #f39c12; color: #333; }
-.btn-enter { background: #2ecc71; box-shadow: 0 4px 0 #27ae60; grid-row: span 2; height: 100%; }
+.keyboard .btn-num { background: #34495e; box-shadow: 0 4px 0 #2c3e50; border: 1px solid #465a6e; }
+.keyboard .btn-cmd { background: #5f6f7a; font-size: 13px; padding: 0; }
+.keyboard .btn-cancel { background: #e74c3c; box-shadow: 0 4px 0 #c0392b; }
+.keyboard .btn-clear { background: #f1c40f; box-shadow: 0 4px 0 #f39c12; color: #333; }
+.keyboard .btn-enter { background: #2ecc71; box-shadow: 0 4px 0 #27ae60; grid-row: span 2; height: 100%; }
 
 /*exibicao de nomes e cartoes*/
 .card-labels-container {
@@ -188,8 +194,8 @@ button:active {
 }
 
 .card-labels-title {
-    color: #7f8c8d;
-    font-size: 10px;
+    color: #b4c2ce;
+    font-size: 12px;
     text-align: center;
     margin-bottom: 8px;
     font-weight: bold;
@@ -206,12 +212,77 @@ button:active {
     background: #2c3e50;
     color: #ecf0f1;
     font-family: 'Arial', sans-serif;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: bold;
+    min-height: 42px;
     padding: 6px 8px;
+    text-align: left;
+    cursor: pointer;
     border-radius: 4px;
-    border-left: 3px solid #3498db;
+    border: 0;
+    border-left: 6px solid var(--cor);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+/* modo escolhido e cartões que podem ser usados agora */
+.keyboard .btn-cmd.ativo { background: #f1c40f; color: #1a2530; }
+.card-labels.usar .card-item { background: #3d5a75; box-shadow: 0 0 0 1px #f1c40f; }
+.card-item:disabled { opacity: .4; }
+.lcd.erro { background: #ffd9d2; }
+.lcd.ok { background: #c9f5d6; }
+#btn-som { border: 0; background: none; padding: 0 4px; font-size: 15px; line-height: 1; cursor: pointer; position: relative; }
+#btn-som::after { content: ''; position: absolute; inset: -14px; }
+
+.recibo-titulo { text-align: center; font-weight: bold; border-bottom: 1px dashed #999; padding-bottom: 4px; margin-bottom: 4px; }
+.log-item { gap: 10px; }
+.log-item span:last-child { text-align: right; }
+
+.rodape { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.rodape button { min-height: 44px; border: 0; background: none; color: #cdd8e0; font: 600 14px Arial, sans-serif; text-decoration: underline; cursor: pointer; }
+.rodape button:disabled { opacity: .4; cursor: default; }
+
+/* cadastro */
+.cadastro { width: calc(100% - 32px); max-width: 344px; margin: 24px 0; padding: 20px; background: #34495e; border-radius: 30px; box-shadow: 0 15px 35px rgba(0,0,0,.5), inset 0 5px 10px rgba(255,255,255,.1); display: grid; gap: 12px; color: #ecf0f1; font-family: Arial, sans-serif; }
+.cadastro h1 { margin: 0; font-size: 22px; }
+.cadastro label { display: grid; gap: 4px; font-size: 14px; }
+.cadastro .nome { grid-template-columns: 34px 1fr; align-items: center; }
+.cadastro .nome b { height: 34px; display: grid; place-items: center; border-radius: 6px; background: var(--cor); color: #fff; }
+.cadastro input { width: 100%; min-height: 46px; padding: 8px 12px; border: 2px solid #bdc3c7; border-radius: 8px; background: #dff9fb; color: #1a2530; font: bold 17px 'Courier New', monospace; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.botao { min-height: 48px; padding: 8px; border: 0; border-radius: 8px; background: #dbe4ea; color: #1a2530; font: bold 15px Arial, sans-serif; cursor: pointer; }
+.botao.verde { background: #1e8e50; color: #fff; font-size: 17px; }
+.botao.vermelho { background: #c0392b; color: #fff; }
+.botao:disabled { opacity: .4; }
+
+/* extrato e confirmação, como papel da maquininha */
+.fundo { position: fixed; inset: 0; z-index: 30; padding: 16px; background: rgba(10,18,26,.65); display: grid; place-items: center; }
+.janela { width: 100%; max-width: 340px; max-height: 85dvh; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #fff; color: #222; border-radius: 4px; outline: 0; }
+.janela h2 { margin: 0; font-size: 18px; text-align: center; }
+.janela p { margin: 0; font-size: 15px; line-height: 1.4; }
+.lista { overflow-y: auto; font-size: 13px; text-transform: uppercase; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* cabe inteira na tela do celular, sem rolar */
+body { padding-bottom: 8px; }
+.paper-slot { height: clamp(8px, calc(100dvh - 606px), 116px); margin-bottom: 0; }
+.maquininha { padding: 10px 14px 4px; border-radius: 26px; }
+.header-maq { height: 24px; margin-bottom: 6px; color: #b4c2ce; }
+.screen-container { padding: 7px; margin-bottom: 8px; }
+.lcd { height: clamp(116px, 18dvh, 150px); padding: 6px 10px; }
+.keyboard { gap: 7px; margin-bottom: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.keyboard button { height: clamp(38px, 6.2dvh, 54px); }
+.keyboard .btn-cmd { font-size: 12px; }
+.card-labels-container { padding: 6px 8px 8px; margin: 0; }
+.card-labels-title { margin-bottom: 5px; }
+.card-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-item { display: flex; align-items: center; gap: 5px; border: 0; padding: 0 3px 0 0; min-height: 40px; font-size: 12px; }
+.card-item b { flex: none; align-self: stretch; width: 20px; display: grid; place-items: center; background: var(--cor); }
+.card-item span { overflow: hidden; text-overflow: ellipsis; }
+.card-labels.poucos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-labels.poucos .card-item { font-size: 14px; }
+.keyboard .btn-enter { font-size: 18px; padding: 0; }
+.rodape { margin-top: 0; }
+@media (max-width: 350px) { .keyboard .btn-cmd { font-size: 10.5px; } .keyboard .btn-enter { font-size: 16px; } .card-item { font-size: 11px; } }

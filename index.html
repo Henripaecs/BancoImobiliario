@@ -2,19 +2,18 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Banco Imobiliário</title>
     <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 
+    <!-- cadastro dos jogadores -->
+    <form class="cadastro" id="cadastro" hidden></form>
+
+    <div id="jogo" hidden>
     <div class="paper-slot">
-        <div class="receipt" id="historico-papel">
-            <div style="text-align: center; margin-bottom: 10px;">
-                *** EXTRATO ***<br>
-                BANCO IMOBILIÁRIO
-            </div>
-            </div>
+        <div class="receipt" id="recibo"></div>
     </div>
 
     <div class="maquininha">
@@ -23,11 +22,11 @@
         <div class="screen-container">
             <div class="lcd">
                 <div class="lcd-header">
-                    <span id="status-mode">SETUP</span>
-                    <span id="wifi-icon">📶 100%</span>
+                    <span id="status-mode">LIVRE</span>
+                    <button id="btn-som" onclick="alternarSom()" aria-label="Som"></button>
                 </div>
                 <div class="lcd-content" id="display-text">
-                    INICIAR SISTEMA...
+                    
                 </div>
                 <div class="lcd-footer" id="display-input">
                     _
@@ -36,15 +35,15 @@
         </div>
 
         <div class="keyboard">
-            <button class="btn-cmd" onclick="setMode('PAGAR')">PAGAR</button>
-            <button class="btn-cmd" onclick="setMode('RECEBER')">RECEBER</button>
-            <button class="btn-cmd" onclick="setMode('TRANSF')">TRANSF.</button>
-            <button class="btn-cmd" onclick="setMode('SALDO')">SALDO</button>
+            <button class="btn-cmd" data-modo="PAGAR" onclick="setMode('PAGAR')">PAGAR</button>
+            <button class="btn-cmd" data-modo="RECEBER" onclick="setMode('RECEBER')">RECEBER</button>
+            <button class="btn-cmd" data-modo="TRANSF" onclick="setMode('TRANSF')">TRANSF.</button>
+            <button class="btn-cmd" data-modo="SALDO" onclick="setMode('SALDO')">SALDO</button>
 
             <button class="btn-num" onclick="pressNum(1)">1</button>
             <button class="btn-num" onclick="pressNum(2)">2</button>
             <button class="btn-num" onclick="pressNum(3)">3</button>
-            <button class="btn-cancel" onclick="resetOperation()">X</button>
+            <button class="btn-cancel" onclick="resetOperation()" aria-label="Cancelar">X</button>
 
             <button class="btn-num" onclick="pressNum(4)">4</button>
             <button class="btn-num" onclick="pressNum(5)">5</button>
@@ -58,14 +57,25 @@
 
             <button class="btn-num" onclick="pressNum(0)">0</button>
             <button class="btn-num" onclick="pressNum('000')">000</button>
-            <button class="btn-num" onclick="togglePaper()">🧾</button>
+            <button class="btn-num" onclick="abrirExtrato()" aria-label="Ver extrato">🧾</button>
         </div>
 
         <div class="card-labels-container">
-            <div class="card-labels-title">CARTÕES REGISTRADOS</div>
+            <div class="card-labels-title">CARTÕES</div>
             <div class="card-labels" id="lista-cartoes">
                 </div>
         </div>
+
+        <div class="rodape">
+            <button id="btn-desfazer" onclick="desfazerUltima()">Desfazer última</button>
+            <button onclick="perguntarNova()">Nova partida</button>
+        </div>
+    </div>
+    </div>
+
+    <!-- extrato completo e confirmações -->
+    <div class="fundo" id="fundo" hidden onclick="if (event.target === this) fecharJanela()">
+        <div class="janela" id="janela" role="dialog" aria-modal="true" tabindex="-1"></div>
     </div>
 
     <script src="src/script.js"></script>
